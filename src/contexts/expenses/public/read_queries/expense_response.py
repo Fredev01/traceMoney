@@ -1,0 +1,17 @@
+from dataclasses import dataclass
+from datetime import date, datetime
+from decimal import Decimal
+from uuid import UUID
+
+
+@dataclass(frozen=True)
+class ExpenseResponse:
+    id: UUID
+    amount: Decimal
+    description: str
+    category_id: UUID
+    category_name: str | None
+    tag: str
+    payment_method: str
+    expense_date: date
+    created_at: datetime
