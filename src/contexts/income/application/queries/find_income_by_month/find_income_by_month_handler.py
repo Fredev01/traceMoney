@@ -1,4 +1,6 @@
-from src.contexts.income.application.queries.find_income_by_month.find_income_by_month_query import FindIncomeByMonthQuery
+from src.contexts.income.application.queries.find_income_by_month.find_income_by_month_query import (
+    FindIncomeByMonthQuery,
+)
 from src.contexts.income.domain.income_repository import IncomeRepository
 from src.contexts.income.public.read_queries.income_response import IncomeResponse
 

@@ -11,3 +11,4 @@ class CreateIncomeCommand(Command):
     source: str
     income_date: date
     note: str | None = None
+    account_id: str | None = None

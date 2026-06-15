@@ -1,5 +1,4 @@
 from abc import ABC, abstractmethod
-from datetime import date
 
 from src.contexts.income.domain.income import Income
 from src.contexts.income.domain.income_id import IncomeId

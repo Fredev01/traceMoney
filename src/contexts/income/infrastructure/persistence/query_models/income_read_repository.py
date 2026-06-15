@@ -34,4 +34,5 @@ class IncomeReadRepository:
             note=model.note,
             income_date=model.income_date,
             created_at=model.created_at,
+            account_id=uuid.UUID(model.account_id) if model.account_id else None,
         )

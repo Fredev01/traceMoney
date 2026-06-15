@@ -1,6 +1,6 @@
 from src.contexts.debts.domain.installment_plan.events import (
-    InstallmentPlanCreatedEvent,
     ExtraPaymentAppliedEvent,
+    InstallmentPlanCreatedEvent,
 )
 
 __all__ = ["InstallmentPlanCreatedEvent", "ExtraPaymentAppliedEvent"]

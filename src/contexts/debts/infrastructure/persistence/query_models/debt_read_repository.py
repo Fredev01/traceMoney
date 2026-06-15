@@ -2,16 +2,14 @@ from calendar import monthrange
 from datetime import date
 from decimal import Decimal
 
-from sqlalchemy import select
+from sqlalchemy import or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from src.contexts.accounts.infrastructure.persistence.models.account_model import AccountModel
 from src.contexts.debts.infrastructure.persistence.models.installment_plan_model import (
     InstallmentPlanModel,
     MonthlyPaymentModel,
 )
-from src.contexts.debts.infrastructure.persistence.models.credit_card_model import CreditCardModel
-from sqlalchemy import or_
-
 from src.contexts.debts.public.read_models import (
     ActivePlanResponse,
     InstallmentDetailResponse,
@@ -48,7 +46,7 @@ class DebtReadRepository:
         card_ids = list({p.credit_card_id for p in plans})
         cards: dict[str, str] = {}
         if card_ids:
-            card_stmt = select(CreditCardModel).where(CreditCardModel.id.in_(card_ids))
+            card_stmt = select(AccountModel).where(AccountModel.id.in_(card_ids))
             card_result = await self._session.execute(card_stmt)
             cards = {m.id: m.bank_name for m in card_result.scalars().all()}
 
@@ -89,7 +87,7 @@ class DebtReadRepository:
         card_ids = list({p.credit_card_id for p in plans})
         cards: dict[str, str] = {}
         if card_ids:
-            card_stmt = select(CreditCardModel).where(CreditCardModel.id.in_(card_ids))
+            card_stmt = select(AccountModel).where(AccountModel.id.in_(card_ids))
             card_result = await self._session.execute(card_stmt)
             cards = {m.id: m.bank_name for m in card_result.scalars().all()}
 

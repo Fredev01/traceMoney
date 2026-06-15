@@ -1,8 +1,9 @@
-from decimal import Decimal
 
-from src.contexts.debts.application.queries.find_debts_by_month.find_debts_by_month_query import FindDebtsByMonthQuery
-from src.contexts.debts.domain.installment_plan_repository import InstallmentPlanRepository
+from src.contexts.debts.application.queries.find_debts_by_month.find_debts_by_month_query import (
+    FindDebtsByMonthQuery,
+)
 from src.contexts.debts.domain.credit_card_repository import CreditCardRepository
+from src.contexts.debts.domain.installment_plan_repository import InstallmentPlanRepository
 from src.contexts.debts.public.read_queries.debt_month_response import (
     MonthDebtSummaryResponse,
     PaymentDetailResponse,

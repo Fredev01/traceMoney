@@ -1,7 +1,9 @@
-from src.contexts.debts.application.commands.cancel_installment_plan_command import CancelInstallmentPlanCommand
+from src.contexts.debts.application.commands.cancel_installment_plan_command import (
+    CancelInstallmentPlanCommand,
+)
+from src.contexts.debts.domain.installment_plan.errors import DebtNotFoundException
 from src.contexts.debts.domain.installment_plan.repository import InstallmentPlanRepository
 from src.contexts.debts.domain.installment_plan.value_objects import DebtId
-from src.contexts.debts.domain.installment_plan.errors import DebtNotFoundException
 
 
 class CancelInstallmentPlanHandler:

@@ -14,6 +14,8 @@ import src.contexts.income.infrastructure.persistence.models.income_model  # noq
 import src.contexts.debts.infrastructure.persistence.models.credit_card_model  # noqa
 import src.contexts.debts.infrastructure.persistence.models.installment_plan_model  # noqa
 import src.contexts.debts.infrastructure.persistence.models.personal_loan_model  # noqa
+import src.contexts.accounts.infrastructure.persistence.models.account_model  # noqa
+import src.contexts.accounts.infrastructure.persistence.models.account_movement_model  # noqa
 
 config = context.config
 if config.config_file_name is not None:

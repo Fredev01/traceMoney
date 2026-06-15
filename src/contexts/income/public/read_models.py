@@ -12,3 +12,4 @@ class IncomeResponse:
     note: str | None
     income_date: date
     created_at: datetime
+    account_id: UUID | None = None

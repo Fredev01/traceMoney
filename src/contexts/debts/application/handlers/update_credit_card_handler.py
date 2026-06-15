@@ -1,6 +1,8 @@
 import uuid
 
-from src.contexts.debts.application.commands.update_credit_card_command import UpdateCreditCardCommand
+from src.contexts.debts.application.commands.update_credit_card_command import (
+    UpdateCreditCardCommand,
+)
 from src.contexts.debts.domain.credit_card.repository import CreditCardRepository
 from src.shared.domain.domain_exception import DomainException
 

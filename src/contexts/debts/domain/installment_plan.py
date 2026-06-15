@@ -2,12 +2,12 @@ from dataclasses import dataclass, field
 from datetime import date, datetime
 from decimal import Decimal
 
-from src.contexts.shared.domain.aggregate_root import AggregateRoot
 from src.contexts.debts.domain.debt_id import DebtId
+from src.contexts.debts.domain.exceptions.debt_not_found_exception import DebtNotFoundException
+from src.contexts.debts.domain.installment_calculator import InstallmentCalculator
 from src.contexts.debts.domain.interest_rate import InterestRate
 from src.contexts.debts.domain.monthly_payment import MonthlyPayment
-from src.contexts.debts.domain.installment_calculator import InstallmentCalculator
-from src.contexts.debts.domain.exceptions.debt_not_found_exception import DebtNotFoundException
+from src.contexts.shared.domain.aggregate_root import AggregateRoot
 
 
 @dataclass
@@ -32,7 +32,9 @@ class InstallmentPlan(AggregateRoot):
         interest_rate: InterestRate,
         purchase_date: date,
     ) -> "InstallmentPlan":
-        from src.contexts.debts.public.events.installment_plan_created_event import InstallmentPlanCreatedEvent
+        from src.contexts.debts.public.events.installment_plan_created_event import (
+            InstallmentPlanCreatedEvent,
+        )
 
         plan_id = DebtId.generate()
         results = InstallmentCalculator.calculate(
@@ -72,7 +74,9 @@ class InstallmentPlan(AggregateRoot):
         payment.adjust_amount(new_amount)
 
     def apply_extra_payment(self, extra_amount: Decimal) -> None:
-        from src.contexts.debts.public.events.extra_payment_applied_event import ExtraPaymentAppliedEvent
+        from src.contexts.debts.public.events.extra_payment_applied_event import (
+            ExtraPaymentAppliedEvent,
+        )
 
         pending = [p for p in self.monthly_payments if not p.status.is_paid]
         if not pending:

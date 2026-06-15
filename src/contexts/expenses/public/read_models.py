@@ -15,6 +15,7 @@ class ExpenseResponse:
     payment_method: str
     expense_date: date
     created_at: datetime
+    account_id: UUID | None = None
 
 
 @dataclass(frozen=True)

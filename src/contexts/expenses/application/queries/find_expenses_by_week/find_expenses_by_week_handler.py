@@ -1,8 +1,10 @@
-from src.contexts.expenses.application.queries.find_expenses_by_week.find_expenses_by_week_query import FindExpensesByWeekQuery
+from src.contexts.expenses.application.queries.find_expenses_by_week.find_expenses_by_week_query import (
+    FindExpensesByWeekQuery,
+)
 from src.contexts.expenses.domain.expense_criteria import ExpenseCriteria
 from src.contexts.expenses.domain.expense_repository import ExpenseRepository
-from src.contexts.expenses.public.read_queries.expense_response import ExpenseResponse
 from src.contexts.expenses.infrastructure.persistence.mappers.expense_mapper import ExpenseMapper
+from src.contexts.expenses.public.read_queries.expense_response import ExpenseResponse
 
 
 class FindExpensesByWeekHandler:

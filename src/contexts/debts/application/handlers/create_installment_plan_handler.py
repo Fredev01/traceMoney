@@ -1,12 +1,14 @@
 import uuid
 
+from src.contexts.debts.application.commands.create_installment_plan_command import (
+    CreateInstallmentPlanCommand,
+)
+from src.contexts.debts.domain.credit_card.repository import CreditCardRepository
+from src.contexts.debts.domain.installment_plan.installment_plan import InstallmentPlan
+from src.contexts.debts.domain.installment_plan.repository import InstallmentPlanRepository
+from src.contexts.debts.domain.installment_plan.value_objects import InterestRate
 from src.shared.domain.domain_exception import DomainException
 from src.shared.messaging.outbox_writer import OutboxWriter
-from src.contexts.debts.application.commands.create_installment_plan_command import CreateInstallmentPlanCommand
-from src.contexts.debts.domain.installment_plan.installment_plan import InstallmentPlan
-from src.contexts.debts.domain.installment_plan.value_objects import InterestRate
-from src.contexts.debts.domain.installment_plan.repository import InstallmentPlanRepository
-from src.contexts.debts.domain.credit_card.repository import CreditCardRepository
 
 
 class CreateInstallmentPlanHandler:

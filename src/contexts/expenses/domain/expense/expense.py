@@ -1,14 +1,15 @@
+import uuid
 from dataclasses import dataclass
 from datetime import date, datetime
 
-from src.shared.domain.aggregate_root import AggregateRoot
+from src.contexts.expenses.domain.category.value_objects import CategoryId
 from src.contexts.expenses.domain.expense.value_objects import (
     ExpenseAmount,
     ExpenseId,
     ExpenseTag,
     PaymentMethod,
 )
-from src.contexts.expenses.domain.category.value_objects import CategoryId
+from src.shared.domain.aggregate_root import AggregateRoot
 
 
 @dataclass
@@ -21,6 +22,7 @@ class Expense(AggregateRoot):
     payment_method: PaymentMethod
     expense_date: date
     created_at: datetime
+    account_id: uuid.UUID | None = None
 
     @classmethod
     def create(
@@ -32,6 +34,7 @@ class Expense(AggregateRoot):
         tag: ExpenseTag,
         payment_method: PaymentMethod,
         expense_date: date,
+        account_id: uuid.UUID | None = None,
     ) -> "Expense":
         from src.contexts.expenses.domain.expense.events import ExpenseCreatedEvent
 
@@ -45,6 +48,7 @@ class Expense(AggregateRoot):
             payment_method=payment_method,
             expense_date=expense_date,
             created_at=now,
+            account_id=account_id,
         )
         expense.record(
             ExpenseCreatedEvent(
@@ -64,6 +68,7 @@ class Expense(AggregateRoot):
         tag: ExpenseTag | None = None,
         payment_method: PaymentMethod | None = None,
         expense_date: date | None = None,
+        account_id: uuid.UUID | None = None,
     ) -> None:
         if amount is not None:
             self.amount = amount
@@ -77,3 +82,4 @@ class Expense(AggregateRoot):
             self.payment_method = payment_method
         if expense_date is not None:
             self.expense_date = expense_date
+        self.account_id = account_id

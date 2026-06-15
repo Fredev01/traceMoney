@@ -1,13 +1,14 @@
-from typing import Any, Callable, Type
+from collections.abc import Callable
+from typing import Any
 
 from src.contexts.shared.application.query import Query
 
 
 class QueryBus:
     def __init__(self) -> None:
-        self._handlers: dict[Type[Query], Callable] = {}
+        self._handlers: dict[type[Query], Callable] = {}
 
-    def register(self, query_type: Type[Query], handler: Callable) -> None:
+    def register(self, query_type: type[Query], handler: Callable) -> None:
         self._handlers[query_type] = handler
 
     async def ask(self, query: Query) -> Any:

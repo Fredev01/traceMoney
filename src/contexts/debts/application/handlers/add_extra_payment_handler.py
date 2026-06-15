@@ -1,8 +1,8 @@
-from src.shared.messaging.outbox_writer import OutboxWriter
 from src.contexts.debts.application.commands.add_extra_payment_command import AddExtraPaymentCommand
-from src.contexts.debts.domain.installment_plan.value_objects import DebtId
-from src.contexts.debts.domain.installment_plan.repository import InstallmentPlanRepository
 from src.contexts.debts.domain.installment_plan.errors import DebtNotFoundException
+from src.contexts.debts.domain.installment_plan.repository import InstallmentPlanRepository
+from src.contexts.debts.domain.installment_plan.value_objects import DebtId
+from src.shared.messaging.outbox_writer import OutboxWriter
 
 
 class AddExtraPaymentHandler:

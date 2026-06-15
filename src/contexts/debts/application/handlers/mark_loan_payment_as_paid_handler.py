@@ -1,8 +1,10 @@
 import uuid
 
-from src.contexts.debts.application.commands.mark_loan_payment_as_paid_command import MarkLoanPaymentAsPaidCommand
-from src.contexts.debts.domain.personal_loan.repository import PersonalLoanRepository
+from src.contexts.debts.application.commands.mark_loan_payment_as_paid_command import (
+    MarkLoanPaymentAsPaidCommand,
+)
 from src.contexts.debts.domain.personal_loan.errors import PersonalLoanNotFoundException
+from src.contexts.debts.domain.personal_loan.repository import PersonalLoanRepository
 
 
 class MarkLoanPaymentAsPaidHandler:

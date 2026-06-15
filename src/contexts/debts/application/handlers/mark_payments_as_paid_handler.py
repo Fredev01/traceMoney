@@ -1,7 +1,9 @@
-from src.contexts.debts.application.commands.mark_payments_as_paid_command import MarkPaymentsAsPaidCommand
-from src.contexts.debts.domain.installment_plan.value_objects import DebtId
-from src.contexts.debts.domain.installment_plan.repository import InstallmentPlanRepository
+from src.contexts.debts.application.commands.mark_payments_as_paid_command import (
+    MarkPaymentsAsPaidCommand,
+)
 from src.contexts.debts.domain.installment_plan.errors import DebtNotFoundException
+from src.contexts.debts.domain.installment_plan.repository import InstallmentPlanRepository
+from src.contexts.debts.domain.installment_plan.value_objects import DebtId
 
 
 class MarkPaymentsAsPaidHandler:

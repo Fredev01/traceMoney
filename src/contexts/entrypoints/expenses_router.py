@@ -1,11 +1,52 @@
 from datetime import date
 from decimal import Decimal
-from typing import Annotated
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, status
 from pydantic import BaseModel
 
+from src.contexts.expenses.application.commands.create_category.create_category_command import (
+    CreateCategoryCommand,
+)
+from src.contexts.expenses.application.commands.create_category.create_category_handler import (
+    CreateCategoryHandler,
+)
+from src.contexts.expenses.application.commands.create_expense.create_expense_command import (
+    CreateExpenseCommand,
+)
+from src.contexts.expenses.application.commands.create_expense.create_expense_handler import (
+    CreateExpenseHandler,
+)
+from src.contexts.expenses.application.commands.delete_expense.delete_expense_command import (
+    DeleteExpenseCommand,
+)
+from src.contexts.expenses.application.commands.delete_expense.delete_expense_handler import (
+    DeleteExpenseHandler,
+)
+from src.contexts.expenses.application.commands.update_expense.update_expense_command import (
+    UpdateExpenseCommand,
+)
+from src.contexts.expenses.application.commands.update_expense.update_expense_handler import (
+    UpdateExpenseHandler,
+)
+from src.contexts.expenses.application.queries.find_categories.find_categories_handler import (
+    FindCategoriesHandler,
+)
+from src.contexts.expenses.application.queries.find_categories.find_categories_query import (
+    FindCategoriesQuery,
+)
+from src.contexts.expenses.application.queries.find_expenses_by_month.find_expenses_by_month_handler import (
+    FindExpensesByMonthHandler,
+)
+from src.contexts.expenses.application.queries.find_expenses_by_month.find_expenses_by_month_query import (
+    FindExpensesByMonthQuery,
+)
+from src.contexts.expenses.application.queries.find_expenses_by_week.find_expenses_by_week_handler import (
+    FindExpensesByWeekHandler,
+)
+from src.contexts.expenses.application.queries.find_expenses_by_week.find_expenses_by_week_query import (
+    FindExpensesByWeekQuery,
+)
 from src.contexts.shared.domain.domain_exception import DomainException
 from src.contexts.shared.infrastructure.dependencies import (
     get_category_repo,
@@ -13,20 +54,6 @@ from src.contexts.shared.infrastructure.dependencies import (
     get_expense_repo,
     get_uow,
 )
-from src.contexts.expenses.application.commands.create_expense.create_expense_command import CreateExpenseCommand
-from src.contexts.expenses.application.commands.create_expense.create_expense_handler import CreateExpenseHandler
-from src.contexts.expenses.application.commands.update_expense.update_expense_command import UpdateExpenseCommand
-from src.contexts.expenses.application.commands.update_expense.update_expense_handler import UpdateExpenseHandler
-from src.contexts.expenses.application.commands.delete_expense.delete_expense_command import DeleteExpenseCommand
-from src.contexts.expenses.application.commands.delete_expense.delete_expense_handler import DeleteExpenseHandler
-from src.contexts.expenses.application.commands.create_category.create_category_command import CreateCategoryCommand
-from src.contexts.expenses.application.commands.create_category.create_category_handler import CreateCategoryHandler
-from src.contexts.expenses.application.queries.find_expenses_by_week.find_expenses_by_week_query import FindExpensesByWeekQuery
-from src.contexts.expenses.application.queries.find_expenses_by_week.find_expenses_by_week_handler import FindExpensesByWeekHandler
-from src.contexts.expenses.application.queries.find_expenses_by_month.find_expenses_by_month_query import FindExpensesByMonthQuery
-from src.contexts.expenses.application.queries.find_expenses_by_month.find_expenses_by_month_handler import FindExpensesByMonthHandler
-from src.contexts.expenses.application.queries.find_categories.find_categories_query import FindCategoriesQuery
-from src.contexts.expenses.application.queries.find_categories.find_categories_handler import FindCategoriesHandler
 
 router = APIRouter(prefix="/expenses", tags=["expenses"])
 

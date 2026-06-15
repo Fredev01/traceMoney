@@ -1,10 +1,12 @@
 import uuid
 
-from src.contexts.debts.application.commands.update_installment_plan_command import UpdateInstallmentPlanCommand
+from src.contexts.debts.application.commands.update_installment_plan_command import (
+    UpdateInstallmentPlanCommand,
+)
+from src.contexts.debts.domain.credit_card.repository import CreditCardRepository
+from src.contexts.debts.domain.installment_plan.errors import DebtNotFoundException
 from src.contexts.debts.domain.installment_plan.repository import InstallmentPlanRepository
 from src.contexts.debts.domain.installment_plan.value_objects import DebtId, InterestRate
-from src.contexts.debts.domain.installment_plan.errors import DebtNotFoundException
-from src.contexts.debts.domain.credit_card.repository import CreditCardRepository
 from src.shared.domain.domain_exception import DomainException
 
 

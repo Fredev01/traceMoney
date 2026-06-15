@@ -1,12 +1,12 @@
 from dataclasses import dataclass
 from datetime import date, datetime
 
-from src.contexts.shared.domain.aggregate_root import AggregateRoot
-from src.contexts.expenses.domain.expense_id import ExpenseId
+from src.contexts.expenses.domain.category_id import CategoryId
 from src.contexts.expenses.domain.expense_amount import ExpenseAmount
+from src.contexts.expenses.domain.expense_id import ExpenseId
 from src.contexts.expenses.domain.expense_tag import ExpenseTag
 from src.contexts.expenses.domain.payment_method import PaymentMethod
-from src.contexts.expenses.domain.category_id import CategoryId
+from src.contexts.shared.domain.aggregate_root import AggregateRoot
 
 
 @dataclass

@@ -7,8 +7,8 @@ from sqlalchemy import delete, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from src.contexts.income.domain.income.income import Income
-from src.contexts.income.domain.income.value_objects import IncomeAmount, IncomeId, IncomeSource
 from src.contexts.income.domain.income.repository import IncomeRepository
+from src.contexts.income.domain.income.value_objects import IncomeAmount, IncomeId, IncomeSource
 from src.contexts.income.infrastructure.persistence.models.income_model import IncomeModel
 
 
@@ -52,6 +52,7 @@ class SqlAlchemyIncomeRepository(IncomeRepository):
             note=income.note,
             income_date=income.income_date,
             created_at=income.created_at,
+            account_id=str(income.account_id) if income.account_id else None,
         )
 
     @staticmethod
@@ -63,4 +64,5 @@ class SqlAlchemyIncomeRepository(IncomeRepository):
             note=model.note,
             income_date=model.income_date,
             created_at=model.created_at,
+            account_id=uuid.UUID(model.account_id) if model.account_id else None,
         )

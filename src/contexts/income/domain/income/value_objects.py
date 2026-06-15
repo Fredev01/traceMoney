@@ -3,8 +3,8 @@ from dataclasses import dataclass
 from decimal import Decimal
 from enum import Enum
 
-from src.shared.domain.value_object import ValueObject
 from src.contexts.income.domain.income.errors import InvalidIncomeAmountException
+from src.shared.domain.value_object import ValueObject
 
 
 @dataclass(frozen=True)

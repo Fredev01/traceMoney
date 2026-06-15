@@ -14,3 +14,4 @@ class UpdateExpenseCommand(Command):
     tag: str | None = None
     payment_method: str | None = None
     expense_date: date | None = None
+    account_id: str | None = None

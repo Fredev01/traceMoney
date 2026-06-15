@@ -20,3 +20,4 @@ class ExpenseModel(Base):
     payment_method: Mapped[str] = mapped_column(String(20), nullable=False)
     expense_date: Mapped[date] = mapped_column(Date, nullable=False)
     created_at: Mapped[datetime] = mapped_column(DateTime, nullable=False)
+    account_id: Mapped[str | None] = mapped_column(String(36), ForeignKey("accounts.id"), nullable=True)

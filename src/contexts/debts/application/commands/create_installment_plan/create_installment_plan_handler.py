@@ -1,9 +1,11 @@
-from src.contexts.debts.application.commands.create_installment_plan.create_installment_plan_command import CreateInstallmentPlanCommand
+from src.contexts.debts.application.commands.create_installment_plan.create_installment_plan_command import (
+    CreateInstallmentPlanCommand,
+)
 from src.contexts.debts.domain.installment_plan import InstallmentPlan
-from src.contexts.debts.domain.interest_rate import InterestRate
 from src.contexts.debts.domain.installment_plan_repository import InstallmentPlanRepository
-from src.contexts.shared.infrastructure.unit_of_work import SqlAlchemyUnitOfWork
+from src.contexts.debts.domain.interest_rate import InterestRate
 from src.contexts.shared.infrastructure.event_bus import InMemoryEventBus
+from src.contexts.shared.infrastructure.unit_of_work import SqlAlchemyUnitOfWork
 
 
 class CreateInstallmentPlanHandler:

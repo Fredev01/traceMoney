@@ -3,8 +3,8 @@ from decimal import Decimal
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from src.contexts.debts.domain.personal_loan.personal_loan import PersonalLoan
 from src.contexts.debts.domain.personal_loan.loan_payment import LoanPayment
+from src.contexts.debts.domain.personal_loan.personal_loan import PersonalLoan
 from src.contexts.debts.domain.personal_loan.repository import PersonalLoanRepository
 from src.contexts.debts.infrastructure.persistence.models.personal_loan_model import (
     LoanPaymentModel,

@@ -1,7 +1,7 @@
 from abc import ABC, abstractmethod
 
-from src.contexts.debts.domain.installment_plan import InstallmentPlan
 from src.contexts.debts.domain.debt_id import DebtId
+from src.contexts.debts.domain.installment_plan import InstallmentPlan
 
 
 class InstallmentPlanRepository(ABC):

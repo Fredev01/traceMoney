@@ -1,4 +1,6 @@
-from src.contexts.income.application.commands.delete_income.delete_income_command import DeleteIncomeCommand
+from src.contexts.income.application.commands.delete_income.delete_income_command import (
+    DeleteIncomeCommand,
+)
 from src.contexts.income.domain.income_id import IncomeId
 from src.contexts.income.domain.income_repository import IncomeRepository
 from src.contexts.shared.domain.domain_exception import DomainException

@@ -5,14 +5,14 @@ from decimal import Decimal
 
 from dateutil.relativedelta import relativedelta
 
-from src.shared.domain.aggregate_root import AggregateRoot
-from src.contexts.debts.domain.personal_loan.personal_loan_calculator import PersonalLoanCalculator
-from src.contexts.debts.domain.personal_loan.loan_payment import LoanPayment
 from src.contexts.debts.domain.personal_loan.errors import (
     LoanAlreadyCancelledException,
     LoanHasPaidPaymentsException,
     LoanPaymentNotFoundException,
 )
+from src.contexts.debts.domain.personal_loan.loan_payment import LoanPayment
+from src.contexts.debts.domain.personal_loan.personal_loan_calculator import PersonalLoanCalculator
+from src.shared.domain.aggregate_root import AggregateRoot
 
 
 @dataclass

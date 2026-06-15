@@ -3,9 +3,9 @@ from dataclasses import dataclass
 from datetime import date, datetime
 from decimal import Decimal
 
-from src.shared.domain.entity import Entity
-from src.contexts.debts.domain.installment_plan.value_objects import PaymentStatus
 from src.contexts.debts.domain.installment_plan.errors import PaymentAlreadyPaidException
+from src.contexts.debts.domain.installment_plan.value_objects import PaymentStatus
+from src.shared.domain.entity import Entity
 
 
 @dataclass

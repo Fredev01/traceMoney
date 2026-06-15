@@ -1,8 +1,8 @@
 from dataclasses import dataclass
 from datetime import datetime
 
-from src.contexts.shared.domain.entity import Entity
 from src.contexts.expenses.domain.category_id import CategoryId
+from src.contexts.shared.domain.entity import Entity
 
 
 @dataclass

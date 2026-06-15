@@ -1,21 +1,30 @@
+from datetime import date
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, status
 
-from src.shared.domain.domain_exception import DomainException
+from src.contexts.expenses.application.commands.create_category_command import CreateCategoryCommand
+from src.contexts.expenses.application.commands.create_expense_command import CreateExpenseCommand
+from src.contexts.expenses.application.commands.delete_expense_command import DeleteExpenseCommand
+from src.contexts.expenses.application.commands.update_category_command import UpdateCategoryCommand
+from src.contexts.expenses.application.commands.update_expense_command import UpdateExpenseCommand
+from src.contexts.expenses.application.queries.find_categories_query import FindCategoriesQuery
+from src.contexts.expenses.application.queries.find_expenses_by_month_query import (
+    FindExpensesByMonthQuery,
+)
+from src.contexts.expenses.application.queries.find_expenses_by_week_query import (
+    FindExpensesByWeekQuery,
+)
 from src.shared.application.command_bus import CommandBus
 from src.shared.application.query_bus import QueryBus
+from src.shared.domain.domain_exception import DomainException
 from src.web.dependencies import get_command_bus, get_query_bus
-from src.web.schemas.expenses import CreateCategoryPayload, CreateExpensePayload, UpdateCategoryPayload, UpdateExpensePayload
-from src.contexts.expenses.application.commands.create_expense_command import CreateExpenseCommand
-from src.contexts.expenses.application.commands.update_expense_command import UpdateExpenseCommand
-from src.contexts.expenses.application.commands.delete_expense_command import DeleteExpenseCommand
-from src.contexts.expenses.application.commands.create_category_command import CreateCategoryCommand
-from src.contexts.expenses.application.commands.update_category_command import UpdateCategoryCommand
-from src.contexts.expenses.application.queries.find_expenses_by_week_query import FindExpensesByWeekQuery
-from src.contexts.expenses.application.queries.find_expenses_by_month_query import FindExpensesByMonthQuery
-from src.contexts.expenses.application.queries.find_categories_query import FindCategoriesQuery
-from datetime import date
+from src.web.schemas.expenses import (
+    CreateCategoryPayload,
+    CreateExpensePayload,
+    UpdateCategoryPayload,
+    UpdateExpensePayload,
+)
 
 router = APIRouter(prefix="/expenses", tags=["expenses"])
 
@@ -34,6 +43,7 @@ async def create_expense(
                 tag=payload.tag,
                 payment_method=payload.payment_method,
                 expense_date=payload.expense_date,
+                account_id=payload.account_id,
             )
         )
         return {"id": expense_id}
@@ -48,7 +58,7 @@ async def update_expense(
     bus: CommandBus = Depends(get_command_bus),
 ):
     try:
-        await bus.dispatch(UpdateExpenseCommand(expense_id=expense_id, **payload.model_dump()))
+        await bus.dispatch(UpdateExpenseCommand(expense_id=expense_id, **payload.model_dump(exclude_none=False)))
     except DomainException as e:
         raise HTTPException(
             status_code=404 if e.code.endswith("NOT_FOUND") else 422,

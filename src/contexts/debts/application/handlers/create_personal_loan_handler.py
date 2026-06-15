@@ -1,4 +1,6 @@
-from src.contexts.debts.application.commands.create_personal_loan_command import CreatePersonalLoanCommand
+from src.contexts.debts.application.commands.create_personal_loan_command import (
+    CreatePersonalLoanCommand,
+)
 from src.contexts.debts.domain.personal_loan.personal_loan import PersonalLoan
 from src.contexts.debts.domain.personal_loan.repository import PersonalLoanRepository
 

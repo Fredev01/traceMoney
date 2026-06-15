@@ -13,3 +13,4 @@ class CreateExpenseCommand(Command):
     tag: str
     payment_method: str
     expense_date: date
+    account_id: str | None = None

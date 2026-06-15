@@ -3,8 +3,8 @@ from dataclasses import dataclass
 from decimal import Decimal
 from enum import Enum
 
-from src.shared.domain.value_object import ValueObject
 from src.contexts.debts.domain.installment_plan.errors import InvalidInterestRateException
+from src.shared.domain.value_object import ValueObject
 
 
 @dataclass(frozen=True)

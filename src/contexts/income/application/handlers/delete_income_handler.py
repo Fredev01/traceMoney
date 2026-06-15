@@ -1,7 +1,7 @@
 from src.contexts.income.application.commands.delete_income_command import DeleteIncomeCommand
-from src.contexts.income.domain.income.value_objects import IncomeId
-from src.contexts.income.domain.income.repository import IncomeRepository
 from src.contexts.income.domain.income.errors import IncomeNotFoundException
+from src.contexts.income.domain.income.repository import IncomeRepository
+from src.contexts.income.domain.income.value_objects import IncomeId
 
 
 class DeleteIncomeHandler:

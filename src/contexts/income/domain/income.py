@@ -1,10 +1,10 @@
 from dataclasses import dataclass
 from datetime import date, datetime
 
-from src.contexts.shared.domain.aggregate_root import AggregateRoot
-from src.contexts.income.domain.income_id import IncomeId
 from src.contexts.income.domain.income_amount import IncomeAmount
+from src.contexts.income.domain.income_id import IncomeId
 from src.contexts.income.domain.income_source import IncomeSource
+from src.contexts.shared.domain.aggregate_root import AggregateRoot
 
 
 @dataclass

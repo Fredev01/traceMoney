@@ -2,15 +2,15 @@ from dataclasses import dataclass, field
 from datetime import date, datetime
 from decimal import Decimal
 
-from src.shared.domain.aggregate_root import AggregateRoot
-from src.contexts.debts.domain.installment_plan.value_objects import DebtId, InterestRate
-from src.contexts.debts.domain.installment_plan.monthly_payment import MonthlyPayment
-from src.contexts.debts.domain.installment_plan.installment_calculator import InstallmentCalculator
 from src.contexts.debts.domain.installment_plan.errors import (
     DebtNotFoundException,
     PlanAlreadyCancelledException,
     PlanHasPaidPaymentsException,
 )
+from src.contexts.debts.domain.installment_plan.installment_calculator import InstallmentCalculator
+from src.contexts.debts.domain.installment_plan.monthly_payment import MonthlyPayment
+from src.contexts.debts.domain.installment_plan.value_objects import DebtId, InterestRate
+from src.shared.domain.aggregate_root import AggregateRoot
 
 
 @dataclass

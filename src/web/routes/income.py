@@ -1,14 +1,16 @@
 from fastapi import APIRouter, Depends, HTTPException, status
 
-from src.shared.domain.domain_exception import DomainException
+from src.contexts.income.application.commands.create_income_command import CreateIncomeCommand
+from src.contexts.income.application.commands.delete_income_command import DeleteIncomeCommand
+from src.contexts.income.application.commands.update_income_command import UpdateIncomeCommand
+from src.contexts.income.application.queries.find_income_by_month_query import (
+    FindIncomeByMonthQuery,
+)
 from src.shared.application.command_bus import CommandBus
 from src.shared.application.query_bus import QueryBus
+from src.shared.domain.domain_exception import DomainException
 from src.web.dependencies import get_command_bus, get_query_bus
 from src.web.schemas.income import CreateIncomePayload, UpdateIncomePayload
-from src.contexts.income.application.commands.create_income_command import CreateIncomeCommand
-from src.contexts.income.application.commands.update_income_command import UpdateIncomeCommand
-from src.contexts.income.application.commands.delete_income_command import DeleteIncomeCommand
-from src.contexts.income.application.queries.find_income_by_month_query import FindIncomeByMonthQuery
 
 router = APIRouter(prefix="/income", tags=["income"])
 
@@ -25,6 +27,7 @@ async def create_income(
                 source=payload.source,
                 income_date=payload.income_date,
                 note=payload.note,
+                account_id=payload.account_id,
             )
         )
         return {"id": income_id}
@@ -46,6 +49,7 @@ async def update_income(
                 source=payload.source,
                 income_date=payload.income_date,
                 note=payload.note,
+                account_id=payload.account_id,
             )
         )
     except DomainException as e:

@@ -3,8 +3,8 @@ from dataclasses import dataclass
 from datetime import date, datetime
 from decimal import Decimal
 
-from src.shared.domain.entity import Entity
 from src.contexts.debts.domain.personal_loan.errors import LoanPaymentAlreadyPaidException
+from src.shared.domain.entity import Entity
 
 
 @dataclass

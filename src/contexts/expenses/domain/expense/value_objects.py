@@ -3,8 +3,8 @@ from dataclasses import dataclass
 from decimal import Decimal
 from enum import Enum
 
-from src.shared.domain.value_object import ValueObject
 from src.contexts.expenses.domain.expense.errors import InvalidAmountException
+from src.shared.domain.value_object import ValueObject
 
 
 class ExpenseTagEnum(str, Enum):

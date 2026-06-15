@@ -1,6 +1,8 @@
 from typing import Protocol
 
-from src.contexts.debts.application.queries.find_all_active_plans_query import FindAllActivePlansQuery
+from src.contexts.debts.application.queries.find_all_active_plans_query import (
+    FindAllActivePlansQuery,
+)
 from src.contexts.debts.public.read_models import ActivePlanResponse
 
 

@@ -1,8 +1,10 @@
 import uuid
 
-from src.contexts.debts.application.commands.update_personal_loan_command import UpdatePersonalLoanCommand
-from src.contexts.debts.domain.personal_loan.repository import PersonalLoanRepository
+from src.contexts.debts.application.commands.update_personal_loan_command import (
+    UpdatePersonalLoanCommand,
+)
 from src.contexts.debts.domain.personal_loan.errors import PersonalLoanNotFoundException
+from src.contexts.debts.domain.personal_loan.repository import PersonalLoanRepository
 
 
 class UpdatePersonalLoanHandler:

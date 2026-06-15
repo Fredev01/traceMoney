@@ -1,7 +1,7 @@
 from src.contexts.expenses.application.commands.update_category_command import UpdateCategoryCommand
-from src.contexts.expenses.domain.category.value_objects import CategoryId
-from src.contexts.expenses.domain.category.repository import CategoryRepository
 from src.contexts.expenses.domain.category.errors import CategoryNotFoundException
+from src.contexts.expenses.domain.category.repository import CategoryRepository
+from src.contexts.expenses.domain.category.value_objects import CategoryId
 
 
 class UpdateCategoryHandler:

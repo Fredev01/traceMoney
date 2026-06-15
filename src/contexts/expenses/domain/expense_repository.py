@@ -1,8 +1,8 @@
 from abc import ABC, abstractmethod
 
 from src.contexts.expenses.domain.expense import Expense
-from src.contexts.expenses.domain.expense_id import ExpenseId
 from src.contexts.expenses.domain.expense_criteria import ExpenseCriteria
+from src.contexts.expenses.domain.expense_id import ExpenseId
 
 
 class ExpenseRepository(ABC):

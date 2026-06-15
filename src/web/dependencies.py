@@ -1,18 +1,18 @@
-from typing import AsyncGenerator
+from collections.abc import AsyncGenerator
 
 from fastapi import Depends
 from sqlalchemy.ext.asyncio import AsyncSession
 
+import src.contexts.accounts.bootstrap as accounts_bootstrap
+import src.contexts.analytics.bootstrap as analytics_bootstrap
+import src.contexts.debts.bootstrap as debts_bootstrap
+import src.contexts.expenses.bootstrap as expenses_bootstrap
+import src.contexts.income.bootstrap as income_bootstrap
+from src.shared.application.command_bus import CommandBus
+from src.shared.application.query_bus import QueryBus
 from src.shared.infrastructure.database import AsyncSessionFactory
 from src.shared.infrastructure.event_bus import InMemoryEventBus
 from src.shared.messaging.outbox_writer import OutboxWriter
-from src.shared.application.command_bus import CommandBus
-from src.shared.application.query_bus import QueryBus
-
-import src.contexts.expenses.bootstrap as expenses_bootstrap
-import src.contexts.income.bootstrap as income_bootstrap
-import src.contexts.debts.bootstrap as debts_bootstrap
-import src.contexts.analytics.bootstrap as analytics_bootstrap
 
 _event_bus = InMemoryEventBus()
 
@@ -49,6 +49,7 @@ async def get_command_bus(
     expenses_bootstrap.register_commands(bus, ctx.session, ctx.outbox)
     income_bootstrap.register_commands(bus, ctx.session, ctx.outbox)
     debts_bootstrap.register_commands(bus, ctx.session, ctx.outbox)
+    accounts_bootstrap.register_commands(bus, ctx.session, ctx.outbox)
     return bus
 
 
@@ -60,4 +61,5 @@ async def get_query_bus(
     income_bootstrap.register_queries(bus, ctx.session)
     debts_bootstrap.register_queries(bus, ctx.session)
     analytics_bootstrap.register_queries(bus, ctx.session)
+    accounts_bootstrap.register_queries(bus, ctx.session)
     return bus

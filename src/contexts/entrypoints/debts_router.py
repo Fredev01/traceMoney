@@ -4,6 +4,36 @@ from decimal import Decimal
 from fastapi import APIRouter, Depends, HTTPException, status
 from pydantic import BaseModel
 
+from src.contexts.debts.application.commands.add_extra_payment.add_extra_payment_command import (
+    AddExtraPaymentCommand,
+)
+from src.contexts.debts.application.commands.add_extra_payment.add_extra_payment_handler import (
+    AddExtraPaymentHandler,
+)
+from src.contexts.debts.application.commands.create_credit_card.create_credit_card_command import (
+    CreateCreditCardCommand,
+)
+from src.contexts.debts.application.commands.create_credit_card.create_credit_card_handler import (
+    CreateCreditCardHandler,
+)
+from src.contexts.debts.application.commands.create_installment_plan.create_installment_plan_command import (
+    CreateInstallmentPlanCommand,
+)
+from src.contexts.debts.application.commands.create_installment_plan.create_installment_plan_handler import (
+    CreateInstallmentPlanHandler,
+)
+from src.contexts.debts.application.commands.mark_payment_as_paid.mark_payment_as_paid_command import (
+    MarkPaymentAsPaidCommand,
+)
+from src.contexts.debts.application.commands.mark_payment_as_paid.mark_payment_as_paid_handler import (
+    MarkPaymentAsPaidHandler,
+)
+from src.contexts.debts.application.queries.find_debts_by_month.find_debts_by_month_handler import (
+    FindDebtsByMonthHandler,
+)
+from src.contexts.debts.application.queries.find_debts_by_month.find_debts_by_month_query import (
+    FindDebtsByMonthQuery,
+)
 from src.contexts.shared.domain.domain_exception import DomainException
 from src.contexts.shared.infrastructure.dependencies import (
     get_credit_card_repo,
@@ -11,16 +41,6 @@ from src.contexts.shared.infrastructure.dependencies import (
     get_installment_plan_repo,
     get_uow,
 )
-from src.contexts.debts.application.commands.create_credit_card.create_credit_card_command import CreateCreditCardCommand
-from src.contexts.debts.application.commands.create_credit_card.create_credit_card_handler import CreateCreditCardHandler
-from src.contexts.debts.application.commands.create_installment_plan.create_installment_plan_command import CreateInstallmentPlanCommand
-from src.contexts.debts.application.commands.create_installment_plan.create_installment_plan_handler import CreateInstallmentPlanHandler
-from src.contexts.debts.application.commands.mark_payment_as_paid.mark_payment_as_paid_command import MarkPaymentAsPaidCommand
-from src.contexts.debts.application.commands.mark_payment_as_paid.mark_payment_as_paid_handler import MarkPaymentAsPaidHandler
-from src.contexts.debts.application.commands.add_extra_payment.add_extra_payment_command import AddExtraPaymentCommand
-from src.contexts.debts.application.commands.add_extra_payment.add_extra_payment_handler import AddExtraPaymentHandler
-from src.contexts.debts.application.queries.find_debts_by_month.find_debts_by_month_query import FindDebtsByMonthQuery
-from src.contexts.debts.application.queries.find_debts_by_month.find_debts_by_month_handler import FindDebtsByMonthHandler
 
 router = APIRouter(prefix="/debts", tags=["debts"])
 

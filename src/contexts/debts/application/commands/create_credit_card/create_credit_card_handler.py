@@ -1,4 +1,6 @@
-from src.contexts.debts.application.commands.create_credit_card.create_credit_card_command import CreateCreditCardCommand
+from src.contexts.debts.application.commands.create_credit_card.create_credit_card_command import (
+    CreateCreditCardCommand,
+)
 from src.contexts.debts.domain.credit_card import CreditCard
 from src.contexts.debts.domain.credit_card_repository import CreditCardRepository
 from src.contexts.shared.infrastructure.unit_of_work import SqlAlchemyUnitOfWork

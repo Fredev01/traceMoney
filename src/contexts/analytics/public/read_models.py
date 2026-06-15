@@ -1,4 +1,5 @@
 from dataclasses import dataclass
+from datetime import date
 from decimal import Decimal
 
 
@@ -41,6 +42,44 @@ class DebtSummaryItem:
 
 
 @dataclass(frozen=True)
+class CreditCardStatusItem:
+    account_id: str
+    bank_name: str
+    color: str
+    credit_limit: Decimal
+    cut_day: int
+    payment_due_day: int
+    current_cycle_charges: Decimal
+    total_owed: Decimal
+    available_limit: Decimal
+    utilization_pct: float
+    next_payment_amount: Decimal
+    next_payment_date: date | None
+    days_to_cut: int
+    days_to_payment: int
+
+
+@dataclass(frozen=True)
+class DebitAccountItem:
+    account_id: str
+    bank_name: str
+    color: str
+    balance: Decimal
+
+
+@dataclass(frozen=True)
+class CashflowPoint:
+    year: int
+    month: int
+    label: str
+    installment_payments: Decimal
+    loan_payments: Decimal
+    credit_charges: Decimal
+    fixed_expenses: Decimal
+    total_outflow: Decimal
+
+
+@dataclass(frozen=True)
 class DashboardSummaryResponse:
     year: int
     month: int
@@ -53,3 +92,5 @@ class DashboardSummaryResponse:
     tag_breakdown: list[TagBreakdownItem]
     monthly_history: list[MonthlyBalancePoint]
     active_debts: list[DebtSummaryItem]
+    credit_card_status: list[CreditCardStatusItem]
+    debit_accounts: list[DebitAccountItem]

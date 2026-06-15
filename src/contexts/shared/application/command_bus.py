@@ -1,13 +1,14 @@
-from typing import Any, Callable, Type
+from collections.abc import Callable
+from typing import Any
 
 from src.contexts.shared.application.command import Command
 
 
 class CommandBus:
     def __init__(self) -> None:
-        self._handlers: dict[Type[Command], Callable] = {}
+        self._handlers: dict[type[Command], Callable] = {}
 
-    def register(self, command_type: Type[Command], handler: Callable) -> None:
+    def register(self, command_type: type[Command], handler: Callable) -> None:
         self._handlers[command_type] = handler
 
     async def dispatch(self, command: Command) -> Any:

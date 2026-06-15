@@ -7,9 +7,14 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from src.contexts.debts.domain.installment_plan.installment_plan import InstallmentPlan
-from src.contexts.debts.domain.installment_plan.value_objects import DebtId, InterestRate, PaymentStatus, PaymentStatusEnum
 from src.contexts.debts.domain.installment_plan.monthly_payment import MonthlyPayment
 from src.contexts.debts.domain.installment_plan.repository import InstallmentPlanRepository
+from src.contexts.debts.domain.installment_plan.value_objects import (
+    DebtId,
+    InterestRate,
+    PaymentStatus,
+    PaymentStatusEnum,
+)
 from src.contexts.debts.infrastructure.persistence.models.installment_plan_model import (
     InstallmentPlanModel,
     MonthlyPaymentModel,

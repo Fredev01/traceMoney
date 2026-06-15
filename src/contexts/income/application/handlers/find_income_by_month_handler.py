@@ -1,6 +1,8 @@
 from typing import Protocol
 
-from src.contexts.income.application.queries.find_income_by_month_query import FindIncomeByMonthQuery
+from src.contexts.income.application.queries.find_income_by_month_query import (
+    FindIncomeByMonthQuery,
+)
 from src.contexts.income.public.read_models import IncomeResponse
 
 

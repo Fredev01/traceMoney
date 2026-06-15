@@ -2,8 +2,8 @@ import uuid
 from decimal import Decimal
 
 from src.contexts.income.domain.income import Income
-from src.contexts.income.domain.income_id import IncomeId
 from src.contexts.income.domain.income_amount import IncomeAmount
+from src.contexts.income.domain.income_id import IncomeId
 from src.contexts.income.domain.income_source import IncomeSource
 from src.contexts.income.infrastructure.persistence.models.income_model import IncomeModel
 

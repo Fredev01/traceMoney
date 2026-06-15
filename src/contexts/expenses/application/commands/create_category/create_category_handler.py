@@ -1,4 +1,6 @@
-from src.contexts.expenses.application.commands.create_category.create_category_command import CreateCategoryCommand
+from src.contexts.expenses.application.commands.create_category.create_category_command import (
+    CreateCategoryCommand,
+)
 from src.contexts.expenses.domain.category import Category
 from src.contexts.expenses.domain.category_id import CategoryId
 from src.contexts.expenses.domain.category_repository import CategoryRepository

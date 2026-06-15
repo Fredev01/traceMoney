@@ -1,9 +1,10 @@
-from calendar import monthrange
 from dataclasses import dataclass
 from datetime import date
-from decimal import Decimal, ROUND_HALF_UP
+from decimal import ROUND_HALF_UP, Decimal
 
 from dateutil.relativedelta import relativedelta
+
+from src.shared.domain.billing_cycle import due_date_for_month, first_due_date
 
 
 @dataclass(frozen=True)
@@ -33,25 +34,11 @@ class InstallmentCalculator:
 
     @staticmethod
     def _first_due_date(purchase_date: date, cut_day: int, payment_due_day: int) -> date:
-        # Find the cut date of the billing cycle that contains the purchase
-        if purchase_date.day <= cut_day:
-            cut_date = purchase_date.replace(day=cut_day)
-        else:
-            cut_date = (purchase_date + relativedelta(months=1)).replace(day=cut_day)
-
-        # Payment due in same month as cut if payment_due_day > cut_day, otherwise next month
-        if payment_due_day > cut_day:
-            due_year, due_month = cut_date.year, cut_date.month
-        else:
-            next_month = cut_date + relativedelta(months=1)
-            due_year, due_month = next_month.year, next_month.month
-
-        return InstallmentCalculator._due_date_for_month(due_year, due_month, payment_due_day)
+        return first_due_date(purchase_date, cut_day, payment_due_day)
 
     @staticmethod
     def _due_date_for_month(year: int, month: int, payment_due_day: int) -> date:
-        last_day = monthrange(year, month)[1]
-        return date(year, month, min(payment_due_day, last_day))
+        return due_date_for_month(year, month, payment_due_day)
 
     @staticmethod
     def _calculate_msi(

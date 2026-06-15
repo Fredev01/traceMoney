@@ -2,7 +2,9 @@ from calendar import monthrange
 from datetime import date
 from decimal import Decimal
 
-from src.contexts.analytics.application.queries.get_dashboard_summary.get_dashboard_summary_query import GetDashboardSummaryQuery
+from src.contexts.analytics.application.queries.get_dashboard_summary.get_dashboard_summary_query import (
+    GetDashboardSummaryQuery,
+)
 from src.contexts.analytics.public.read_queries.dashboard_response import (
     CategoryBreakdownItem,
     DashboardSummaryResponse,
@@ -10,12 +12,12 @@ from src.contexts.analytics.public.read_queries.dashboard_response import (
     MonthlyBalancePoint,
     TagBreakdownItem,
 )
+from src.contexts.debts.domain.credit_card_repository import CreditCardRepository
+from src.contexts.debts.domain.installment_plan_repository import InstallmentPlanRepository
+from src.contexts.expenses.domain.category_repository import CategoryRepository
 from src.contexts.expenses.domain.expense_criteria import ExpenseCriteria
 from src.contexts.expenses.domain.expense_repository import ExpenseRepository
-from src.contexts.expenses.domain.category_repository import CategoryRepository
 from src.contexts.income.domain.income_repository import IncomeRepository
-from src.contexts.debts.domain.installment_plan_repository import InstallmentPlanRepository
-from src.contexts.debts.domain.credit_card_repository import CreditCardRepository
 
 
 class GetDashboardSummaryHandler:

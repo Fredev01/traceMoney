@@ -1,5 +1,11 @@
 from fastapi import APIRouter, Depends
 
+from src.contexts.analytics.application.queries.get_dashboard_summary.get_dashboard_summary_handler import (
+    GetDashboardSummaryHandler,
+)
+from src.contexts.analytics.application.queries.get_dashboard_summary.get_dashboard_summary_query import (
+    GetDashboardSummaryQuery,
+)
 from src.contexts.shared.infrastructure.dependencies import (
     get_category_repo,
     get_credit_card_repo,
@@ -7,8 +13,6 @@ from src.contexts.shared.infrastructure.dependencies import (
     get_income_repo,
     get_installment_plan_repo,
 )
-from src.contexts.analytics.application.queries.get_dashboard_summary.get_dashboard_summary_query import GetDashboardSummaryQuery
-from src.contexts.analytics.application.queries.get_dashboard_summary.get_dashboard_summary_handler import GetDashboardSummaryHandler
 
 router = APIRouter(prefix="/analytics", tags=["analytics"])
 

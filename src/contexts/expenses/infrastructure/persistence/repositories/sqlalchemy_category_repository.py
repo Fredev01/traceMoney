@@ -4,8 +4,8 @@ from sqlalchemy import delete, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from src.contexts.expenses.domain.category.category import Category
-from src.contexts.expenses.domain.category.value_objects import CategoryId
 from src.contexts.expenses.domain.category.repository import CategoryRepository
+from src.contexts.expenses.domain.category.value_objects import CategoryId
 from src.contexts.expenses.infrastructure.persistence.models.category_model import CategoryModel
 
 

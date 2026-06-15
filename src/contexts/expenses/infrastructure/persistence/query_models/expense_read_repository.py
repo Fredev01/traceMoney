@@ -45,4 +45,5 @@ class ExpenseReadRepository:
             payment_method=model.payment_method,
             expense_date=model.expense_date,
             created_at=model.created_at,
+            account_id=uuid.UUID(model.account_id) if model.account_id else None,
         )

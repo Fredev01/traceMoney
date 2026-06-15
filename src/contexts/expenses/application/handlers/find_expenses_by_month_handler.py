@@ -2,7 +2,9 @@ from calendar import monthrange
 from datetime import date
 from typing import Protocol
 
-from src.contexts.expenses.application.queries.find_expenses_by_month_query import FindExpensesByMonthQuery
+from src.contexts.expenses.application.queries.find_expenses_by_month_query import (
+    FindExpensesByMonthQuery,
+)
 from src.contexts.expenses.domain.expense.criteria import ExpenseCriteria
 from src.contexts.expenses.public.read_models import ExpenseResponse
 

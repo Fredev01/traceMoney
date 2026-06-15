@@ -1,8 +1,8 @@
 from dataclasses import dataclass
 from decimal import Decimal
 
-from src.contexts.shared.domain.value_object import ValueObject
 from src.contexts.shared.domain.domain_exception import DomainException
+from src.contexts.shared.domain.value_object import ValueObject
 
 
 class InvalidInterestRateException(DomainException):

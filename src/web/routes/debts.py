@@ -1,37 +1,63 @@
 from fastapi import APIRouter, Depends, HTTPException, status
 
-from src.shared.domain.domain_exception import DomainException
+from src.contexts.debts.application.commands.add_extra_payment_command import AddExtraPaymentCommand
+from src.contexts.debts.application.commands.cancel_installment_plan_command import (
+    CancelInstallmentPlanCommand,
+)
+from src.contexts.debts.application.commands.cancel_personal_loan_command import (
+    CancelPersonalLoanCommand,
+)
+from src.contexts.debts.application.commands.create_credit_card_command import (
+    CreateCreditCardCommand,
+)
+from src.contexts.debts.application.commands.create_installment_plan_command import (
+    CreateInstallmentPlanCommand,
+)
+from src.contexts.debts.application.commands.create_personal_loan_command import (
+    CreatePersonalLoanCommand,
+)
+from src.contexts.debts.application.commands.mark_loan_payment_as_paid_command import (
+    MarkLoanPaymentAsPaidCommand,
+)
+from src.contexts.debts.application.commands.mark_payment_as_paid_command import (
+    MarkPaymentAsPaidCommand,
+)
+from src.contexts.debts.application.commands.mark_payments_as_paid_command import (
+    MarkPaymentsAsPaidCommand,
+)
+from src.contexts.debts.application.commands.update_credit_card_command import (
+    UpdateCreditCardCommand,
+)
+from src.contexts.debts.application.commands.update_installment_plan_command import (
+    UpdateInstallmentPlanCommand,
+)
+from src.contexts.debts.application.commands.update_personal_loan_command import (
+    UpdatePersonalLoanCommand,
+)
+from src.contexts.debts.application.queries.find_all_active_plans_query import (
+    FindAllActivePlansQuery,
+)
+from src.contexts.debts.application.queries.find_debts_by_month_query import FindDebtsByMonthQuery
+from src.contexts.debts.application.queries.find_loan_by_id_query import FindLoanByIdQuery
+from src.contexts.debts.application.queries.find_personal_loans_by_month_query import (
+    FindPersonalLoansByMonthQuery,
+)
 from src.shared.application.command_bus import CommandBus
 from src.shared.application.query_bus import QueryBus
+from src.shared.domain.domain_exception import DomainException
 from src.web.dependencies import get_command_bus, get_query_bus
 from src.web.schemas.debts import (
     AddExtraPaymentPayload,
     BulkMarkPaymentsAsPaidPayload,
     CreateCreditCardPayload,
     CreateInstallmentPlanPayload,
+    CreatePersonalLoanPayload,
+    MarkLoanPaymentAsPaidPayload,
     MarkPaymentAsPaidPayload,
     UpdateCreditCardPayload,
     UpdateInstallmentPlanPayload,
-    CreatePersonalLoanPayload,
-    MarkLoanPaymentAsPaidPayload,
     UpdatePersonalLoanPayload,
 )
-from src.contexts.debts.application.commands.create_credit_card_command import CreateCreditCardCommand
-from src.contexts.debts.application.commands.update_credit_card_command import UpdateCreditCardCommand
-from src.contexts.debts.application.commands.create_installment_plan_command import CreateInstallmentPlanCommand
-from src.contexts.debts.application.commands.mark_payment_as_paid_command import MarkPaymentAsPaidCommand
-from src.contexts.debts.application.commands.add_extra_payment_command import AddExtraPaymentCommand
-from src.contexts.debts.application.queries.find_debts_by_month_query import FindDebtsByMonthQuery
-from src.contexts.debts.application.queries.find_all_active_plans_query import FindAllActivePlansQuery
-from src.contexts.debts.application.commands.create_personal_loan_command import CreatePersonalLoanCommand
-from src.contexts.debts.application.commands.mark_loan_payment_as_paid_command import MarkLoanPaymentAsPaidCommand
-from src.contexts.debts.application.commands.mark_payments_as_paid_command import MarkPaymentsAsPaidCommand
-from src.contexts.debts.application.commands.cancel_installment_plan_command import CancelInstallmentPlanCommand
-from src.contexts.debts.application.commands.update_installment_plan_command import UpdateInstallmentPlanCommand
-from src.contexts.debts.application.commands.cancel_personal_loan_command import CancelPersonalLoanCommand
-from src.contexts.debts.application.commands.update_personal_loan_command import UpdatePersonalLoanCommand
-from src.contexts.debts.application.queries.find_personal_loans_by_month_query import FindPersonalLoansByMonthQuery
-from src.contexts.debts.application.queries.find_loan_by_id_query import FindLoanByIdQuery
 
 router = APIRouter(prefix="/debts", tags=["debts"])
 

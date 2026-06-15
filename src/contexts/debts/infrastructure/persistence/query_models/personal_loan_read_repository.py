@@ -5,11 +5,11 @@ from decimal import Decimal
 from sqlalchemy import or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from src.contexts.debts.infrastructure.persistence.models.credit_card_model import CreditCardModel
 from src.contexts.debts.infrastructure.persistence.models.personal_loan_model import (
     LoanPaymentModel,
     PersonalLoanModel,
 )
-from src.contexts.debts.infrastructure.persistence.models.credit_card_model import CreditCardModel
 from src.contexts.debts.public.read_models import (
     LoanDetailResponse,
     LoanPaymentDetailResponse,

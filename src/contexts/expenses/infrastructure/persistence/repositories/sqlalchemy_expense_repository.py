@@ -4,11 +4,16 @@ from decimal import Decimal
 from sqlalchemy import asc, delete, desc, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from src.contexts.expenses.domain.expense.expense import Expense
-from src.contexts.expenses.domain.expense.value_objects import ExpenseId, ExpenseAmount, ExpenseTag, PaymentMethod
 from src.contexts.expenses.domain.category.value_objects import CategoryId
 from src.contexts.expenses.domain.expense.criteria import ExpenseCriteria
+from src.contexts.expenses.domain.expense.expense import Expense
 from src.contexts.expenses.domain.expense.repository import ExpenseRepository
+from src.contexts.expenses.domain.expense.value_objects import (
+    ExpenseAmount,
+    ExpenseId,
+    ExpenseTag,
+    PaymentMethod,
+)
 from src.contexts.expenses.infrastructure.persistence.models.expense_model import ExpenseModel
 
 
@@ -63,6 +68,7 @@ class SqlAlchemyExpenseRepository(ExpenseRepository):
             payment_method=expense.payment_method.value.value,
             expense_date=expense.expense_date,
             created_at=expense.created_at,
+            account_id=str(expense.account_id) if expense.account_id else None,
         )
 
     @staticmethod
@@ -76,4 +82,5 @@ class SqlAlchemyExpenseRepository(ExpenseRepository):
             payment_method=PaymentMethod.from_string(model.payment_method),
             expense_date=model.expense_date,
             created_at=model.created_at,
+            account_id=uuid.UUID(model.account_id) if model.account_id else None,
         )

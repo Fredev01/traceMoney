@@ -1,8 +1,8 @@
 from dataclasses import dataclass
 from decimal import Decimal
 
-from src.contexts.shared.domain.value_object import ValueObject
 from src.contexts.expenses.domain.exceptions.invalid_amount_exception import InvalidAmountException
+from src.contexts.shared.domain.value_object import ValueObject
 
 
 @dataclass(frozen=True)

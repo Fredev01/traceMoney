@@ -1,13 +1,13 @@
-from typing import Callable, Type
+from collections.abc import Callable
 
 from src.shared.domain.domain_event import DomainEvent
 
 
 class InMemoryEventBus:
     def __init__(self) -> None:
-        self._subscribers: dict[Type[DomainEvent], list[Callable]] = {}
+        self._subscribers: dict[type[DomainEvent], list[Callable]] = {}
 
-    def subscribe(self, event_type: Type[DomainEvent], handler: Callable) -> None:
+    def subscribe(self, event_type: type[DomainEvent], handler: Callable) -> None:
         if event_type not in self._subscribers:
             self._subscribers[event_type] = []
         self._subscribers[event_type].append(handler)

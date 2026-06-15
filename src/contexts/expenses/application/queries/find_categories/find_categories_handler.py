@@ -1,4 +1,6 @@
-from src.contexts.expenses.application.queries.find_categories.find_categories_query import FindCategoriesQuery
+from src.contexts.expenses.application.queries.find_categories.find_categories_query import (
+    FindCategoriesQuery,
+)
 from src.contexts.expenses.domain.category_repository import CategoryRepository
 from src.contexts.expenses.public.read_queries.category_response import CategoryResponse
 

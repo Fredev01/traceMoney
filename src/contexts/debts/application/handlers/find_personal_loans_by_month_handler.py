@@ -1,6 +1,8 @@
 from typing import Protocol
 
-from src.contexts.debts.application.queries.find_personal_loans_by_month_query import FindPersonalLoansByMonthQuery
+from src.contexts.debts.application.queries.find_personal_loans_by_month_query import (
+    FindPersonalLoansByMonthQuery,
+)
 from src.contexts.debts.public.read_models import MonthLoanSummaryResponse
 
 
