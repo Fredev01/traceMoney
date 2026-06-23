@@ -6,7 +6,12 @@ venv/
 dist/
 *.egg-info/
 .env
+compose.env
 **.log
+
+# Certificados TLS de desarrollo (no versionar llaves privadas)
+certs/
+*.pem
 
 # Alembic
 alembic/versions/*.py

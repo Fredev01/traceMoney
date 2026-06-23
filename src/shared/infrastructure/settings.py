@@ -8,5 +8,11 @@ class Settings(BaseSettings):
     environment: str = "development"
     cors_origins: list[str] = ["http://localhost:3000"]
 
+    # Servidor / TLS (ver docs/plans/backend-https-uvicorn-tls.md)
+    host: str = "0.0.0.0"
+    port: int = 8000
+    ssl_certfile: str | None = None
+    ssl_keyfile: str | None = None
+
 
 settings = Settings()

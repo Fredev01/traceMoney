@@ -1,23 +1,27 @@
-services:
-  backend:
-    # Overrides: monta fuentes, activa --reload, corre como root (permisos Windows)
-    user: root
-    volumes:
-      - .:/app
-    entrypoint:
-      - sh
-      - -c
-      - |
-        alembic upgrade head
-        python scripts/seed_categories.py
-        uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+# Override de desarrollo: descomentar junto con backend/frontend en compose.yml.
+# Mientras solo se levante la BD, todo queda comentado para no romper el proyecto
+# (un servicio en el override sin image/build en el base es un compose inválido).
 
-  frontend:
-    build:
-      target: dev                         # usa el nuevo stage dev del Dockerfile
-    volumes:
-      - ./frontend:/app                   # código fuente del host → contenedor
-      - /app/node_modules                 # volumen anónimo: preserva node_modules del contenedor
-    environment:
-      NEXT_PUBLIC_API_URL: http://localhost:8000/api/v1
-    command: npx next dev --webpack
+# services:
+#   backend:
+#     # Overrides: monta fuentes, activa --reload, corre como root (permisos Windows)
+#     user: root
+#     volumes:
+#       - .:/app
+#     entrypoint:
+#       - sh
+#       - -c
+#       - |
+#         alembic upgrade head
+#         python scripts/seed_categories.py
+#         uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+#
+#   frontend:
+#     build:
+#       target: dev                         # usa el nuevo stage dev del Dockerfile
+#     volumes:
+#       - ./frontend:/app                   # código fuente del host → contenedor
+#       - /app/node_modules                 # volumen anónimo: preserva node_modules del contenedor
+#     environment:
+#       NEXT_PUBLIC_API_URL: http://localhost:8000/api/v1
+#     command: npx next dev --webpack

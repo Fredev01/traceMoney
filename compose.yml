@@ -11,48 +11,45 @@ services:
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres -d tracemoney"]
+      test: [ "CMD-SHELL", "pg_isready -U postgres -d tracemoney" ]
       interval: 10s
       timeout: 5s
       retries: 5
     networks:
       - tracemoney
+  # backend:
+  #   build:
+  #     context: .
+  #     dockerfile: Dockerfile
+  #   environment:
+  #     DATABASE_URL: postgresql+asyncpg://postgres:password@db:5432/tracemoney
+  #     ENVIRONMENT: development
+  #     CORS_ORIGINS: '["http://localhost:3000","http://${HOST_IP:-localhost}:3000","https://${HOST_IP:-localhost}:3000"]'
+  #   depends_on:
+  #     db:
+  #       condition: service_healthy
+  #   healthcheck:
+  #     test: [ "CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')" ]
+  #     interval: 15s
+  #     timeout: 5s
+  #     retries: 3
+  #     start_period: 30s
+  #   networks:
+  #     - tracemoney
 
-  backend:
-    build:
-      context: .
-      dockerfile: Dockerfile
-    ports:
-      - "8000:8000"
-    environment:
-      DATABASE_URL: postgresql+asyncpg://postgres:password@db:5432/tracemoney
-      ENVIRONMENT: development
-      CORS_ORIGINS: '["http://localhost:3000"]'
-    depends_on:
-      db:
-        condition: service_healthy
-    healthcheck:
-      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
-      interval: 15s
-      timeout: 5s
-      retries: 3
-      start_period: 30s
-    networks:
-      - tracemoney
-
-  frontend:
-    build:
-      context: ./frontend
-      dockerfile: Dockerfile
-      args:
-        NEXT_PUBLIC_API_URL: http://localhost:8000/api/v1
-    ports:
-      - "3000:3000"
-    depends_on:
-      backend:
-        condition: service_healthy
-    networks:
-      - tracemoney
+  # frontend:
+  #   build:
+  #     context: ./frontend
+  #     dockerfile: Dockerfile
+  #     args:
+  #       NEXT_PUBLIC_API_URL: https://${HOST_IP:-localhost}/api/v1
+  #   ports:
+  #     - "0.0.0.0:3000:3000"
+  #   depends_on:
+  #     backend:
+  #       condition: service_healthy
+  #   networks:
+  #     - tracemoney
 
 networks:
   tracemoney:
